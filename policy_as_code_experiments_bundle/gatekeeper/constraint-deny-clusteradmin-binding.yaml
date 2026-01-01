@@ -1,0 +1,10 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sDenyClusterAdminBinding
+metadata:
+  name: deny-clusteradmin-binding
+spec:
+  match:
+    kinds:
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        kinds: ["RoleBinding", "ClusterRoleBinding"]
+    namespaces: ["tenant-a", "tenant-b", "tenant-c", "tenant-d"]

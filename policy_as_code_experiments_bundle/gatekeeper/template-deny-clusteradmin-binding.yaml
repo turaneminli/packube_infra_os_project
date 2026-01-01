@@ -1,0 +1,29 @@
+apiVersion: templates.gatekeeper.sh/v1beta1
+kind: ConstraintTemplate
+metadata:
+  name: k8sdenyclusteradminbinding
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sDenyClusterAdminBinding
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8sdenyclusteradminbinding
+
+        violation[{"msg": msg}] {
+          input.review.kind.group == "rbac.authorization.k8s.io"
+          input.review.kind.kind == "RoleBinding"
+          input.review.object.roleRef.kind == "ClusterRole"
+          input.review.object.roleRef.name == "cluster-admin"
+          msg := "RoleBinding to ClusterRole cluster-admin is not allowed in tenant namespaces"
+        }
+
+        violation[{"msg": msg}] {
+          input.review.kind.group == "rbac.authorization.k8s.io"
+          input.review.kind.kind == "ClusterRoleBinding"
+          input.review.object.roleRef.kind == "ClusterRole"
+          input.review.object.roleRef.name == "cluster-admin"
+          msg := "ClusterRoleBinding to cluster-admin is not allowed"
+        }

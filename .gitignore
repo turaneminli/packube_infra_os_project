@@ -1,0 +1,13 @@
+results/gatekeeper_pods.txt
+results/kubectl_version.txt
+results/networkpolicies.txt
+results/nodes.txt
+policy_as_code_experiments_bundle/results_extra_20251229_113439/kubectl_version.txt
+policy_as_code_experiments_bundle/results_extra_20251229_113439/gatekeeper_pods_ready.txt
+# Root-level result CSVs
+connectivity_*.csv
+pod_latency_*.csv
+
+# All files in results/ directories (covers CSVs and any additional TXTs)
+results/
+policy_as_code_experiments_bundle/results_extra_*/**/*
